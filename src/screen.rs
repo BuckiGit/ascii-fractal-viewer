@@ -1,5 +1,4 @@
 /// A representation of possible graphing functions.
-// TODO: Remove Note from README after implementing FnMut-Trait!
 #[allow(dead_code)]
 pub enum MapFunction {
     /// Evaluates *whether or not* a "pixel" of the screen should be filled.
@@ -48,7 +47,7 @@ pub struct Screen {
 }
 
 impl Screen {
-    /// Creates a new screen.
+    /// Creates a new `Screen`.
     ///
     /// If not in the form of `(/* smaller */, /* larger */)`, the values of `x_range` and `y_range` will be swapped. (`(1, -1)` becomes `(-1, 1)`)
     pub fn new(x_range: (isize, isize), y_range: (isize, isize), function: MapFunction) -> Self {
@@ -102,9 +101,9 @@ impl Screen {
     /// */
     /// ```
     ///
-    /// Note that `Screen:.print(/* ... */)` erases the current terminal.
+    /// Note that `Screen::print(/* ... */)` erases the current terminal.
     ///
-    ///Multiple `print`s will result into only the last one being printed properly.
+    /// Multiple `print`s will result in only the last one being printed properly.
     /// ```rust
     /// use Mapfunction::CharSet;
     /// use ScreenScale::{Absolute, Relative};
@@ -113,7 +112,7 @@ impl Screen {
     ///     (-1, 1),
     ///     (-1, 1),
     ///     CharSet(|x, y| {
-    ///         let char_set = ['#', '+', '-'];
+    ///         let char_set = ['#', '+', '~'];
     ///
     ///         if -0.5 < x && x < 0.0 {
     ///             return char_set[0];
@@ -126,7 +125,7 @@ impl Screen {
     /// );
     ///
     /// s.print(10, 5, Absolute, Absolute, '-', '#');
-    /// // using `ScreenScale::Absolute`, the whole 2*2 area is visible
+    /// // using `ScreenScale::Absolute`, the whole 3*3 field is visible
     /// /* Output:
     /// Note: fg-/bg-character may be overidden by function charset
     /// +++##~~~~~
@@ -138,7 +137,7 @@ impl Screen {
     ///
     /// s.print(10, 5, Relative(5.0), Relative(5.0), '-', '#');
     /// // using `ScreenScale::Relative` with a value > 0 (in this case, 5.0), zooms into the field
-    /// // uncovering an x value which is where neither `-0.05 < x` (`&& x < 0.0`) nor `x < -0.05` hold true.
+    /// // uncovering an x value which is where neither `-0.5 < x` (`&& x < 0.0`) nor `x < -0.5` hold true.
     /// /* Output:
     /// Note: fg-/bg-character may be overidden by function charset
     /// +++++~####
@@ -150,7 +149,7 @@ impl Screen {
     ///
     /// s.print(10, 5, Relative(0.5), Relative(0.5), '-', '#');
     /// // using `ScreenScale::Relative` with a value < 0, zooms out of the field
-    /// // the stripe gets thinner and more of the side where `` holds true is shown.
+    /// // the stripe gets thinner and more of the side where `!(-0.05 < x && x < 0.0 || x < -0.5)` holds true is shown.
     /// /* Output:
     /// Note: fg-/bg-character may be overidden by function charset
     /// ++#~~~~~~~
@@ -218,7 +217,7 @@ impl Screen {
         match self.function {
             MapFunction::Boolean(_) => {}
             MapFunction::CharSet(_) => {
-                println!("Note: fg-/bg-character may be overridden by function charset")
+                println!("Note: fg-/bg-character may be overridden by function charset");
             }
         }
 

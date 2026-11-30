@@ -1,7 +1,5 @@
 > ### **Attention!**
-> *THIS PROJECT WILL VERY LIKELY NOT RECIEVE FURTHER UPDATES* !
-
-> **Note:** It is planned to implement variable-capturing (`trait` '`FnMut`') for `screen::MapFunction` (This note will be removed once this functionality is available) 
+> *THIS PROJECT WILL VERY LIKELY NOT RECIEVE FURTHER UPDATES* ! 
 
 > **Note:** The functionality of `ScreenScale::Relative(_)` appears to be bugged, and could not be fixed within this push. (This note will be removed once this bug is percieved as fixed)
 ## ascii-fractal-viewer
